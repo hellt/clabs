@@ -1,0 +1,38 @@
+name: BNG_Multi_chassis
+topology:
+  kinds:
+    nokia_srsim:
+      license: __PATH_TO_YOUR_LICENSE__
+      image: localhost/nokia/srsim:25.7.R2
+    linux:
+      image: ghcr.io/asadarafat/bngblaster:latest
+  nodes:
+    BNG1:
+      kind: nokia_srsim
+      type: sr-1
+    BNG2:
+      kind: nokia_srsim
+      type: sr-1
+    switch:
+      kind: nokia_srsim
+      type: sr-1
+    BNGBlaster:
+      kind: linux
+      entrypoint: /bin/bash
+      binds:
+        - configs:/configs
+
+  links:
+    # # DATA LINKS
+    - endpoints: [ "switch:1/1/c1/1", "BNGBlaster:eth1" ]
+
+    - endpoints: [ "BNG1:1/1/c1/1", "switch:1/1/c2/1" ]
+    - endpoints: [ "BNG1:1/1/c2/1", "switch:1/1/c3/1" ]
+
+    - endpoints: [ "BNG2:1/1/c1/1", "switch:1/1/c4/1" ]
+    - endpoints: [ "BNG2:1/1/c2/1", "switch:1/1/c5/1" ]
+
+    - endpoints: [ "BNG1:1/1/c3/1", "BNG2:1/1/c3/1" ]
+    - endpoints: [ "BNG1:1/1/c4/1", "BNG2:1/1/c4/1" ]
+
+    
