@@ -15,6 +15,7 @@ nav:
   - Automation:
       - About: automation/automation.md
       - Network Unit Testing With NUTS: automation/nuts-network-testing.md
+      - Network Map With Scanopy: automation/scanopy-network-map.md
   - Security:
       - About: security/security.md
       - Certificate management with CMPv2: security/cmpv2.md
